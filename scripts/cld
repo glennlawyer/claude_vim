@@ -1,0 +1,24 @@
+#!/usr/bin/env bash
+# cld — open a .cld file in the claude-vim tmux layout.
+# Usage: cld [file.cld]
+#
+# If already inside the claude-vim tmux session, just opens the file in vim.
+# Otherwise, creates (or reattaches to) the session with Claude on the left
+# and Vim on the right.
+
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+SESSION="claude-vim"
+CLD_FILE="${1:-}"
+
+# Already inside the target session — open the file directly
+if [ -n "$TMUX" ] && [ "$(tmux display-message -p '#S')" = "$SESSION" ]; then
+  if [ -n "$CLD_FILE" ]; then
+    vim "$CLD_FILE"
+  else
+    vim
+  fi
+  exit 0
+fi
+
+# Delegate to the layout script
+exec bash "$SCRIPT_DIR/claude-layout.sh" "$SESSION" "$CLD_FILE"
