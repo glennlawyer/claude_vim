@@ -1,0 +1,20 @@
+{
+  "voiceEnabled": true,
+  "statusLine": {
+    "type": "command",
+    "command": "~/.claude/statusline.sh",
+    "padding": 2
+  },
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "~/.claude/copy-last-response.sh"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -34,17 +34,19 @@ tmux select-pane -t "$SESSION:0.1" -T "vim"
 
 # Open Vim in the right pane, with the .cld file if provided
 if [ -n "$CLD_FILE" ]; then
-  tmux send-keys -t "$SESSION:0.1" "vim '$CLD_FILE'" Enter
-else
-  tmux send-keys -t "$SESSION:0.1" "vim" Enter
+  today=$(date +%Y-%m-%d)
+  CLD_FILE="prompts_$(today).cld"
 fi
+echo $CLD_FILE
+
+tmux send-keys -t "$SESSION:0.1" "printf '\\033]2;\\007' && vim -c 'set notitle' $CLD_FILE" Enter
 
 # Focus the Vim pane on attach
 tmux select-pane -t "$SESSION:0.1"
 
 echo "Session '$SESSION' created."
-echo "  Left pane  (claude): Claude Code"
-echo "  Right pane (vim):    Vim"
+echo "  Left pane : claude"
+echo "  Right pane:    vim"
 echo ""
 echo "Attaching..."
 tmux attach-session -t "$SESSION"
